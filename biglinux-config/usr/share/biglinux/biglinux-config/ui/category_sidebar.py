@@ -8,9 +8,10 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
+from data.app_registry import CATEGORIES
 from gi.repository import Gtk, Pango
 
-from data.app_registry import CATEGORIES
+from ui import set_label
 
 
 class CategoryRow(Gtk.ListBoxRow):
@@ -59,6 +60,7 @@ class CategorySidebar(Gtk.Box):
     def _build_rows(self) -> None:
         for cat in self._all_categories:
             row = CategoryRow(cat["id"])
+            set_label(row, cat["label"])
             content = self._create_row_content(cat)
             row.set_child(content)
             self._rows[cat["id"]] = row
