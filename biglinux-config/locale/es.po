@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-config\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-config/issues\n"
-"POT-Creation-Date: 2026-10-07 11:23-0300\n"
+"POT-Creation-Date: 2026-12-03 18:24-0300\n"
 "PO-Revision-Date: 2026-10-07 12:00-0300\n"
 "Last-Translator: BigLinux <https://github.com/biglinux>\n"
 "Language-Team: BigLinux <https://github.com/biglinux>\n"
@@ -223,6 +223,12 @@ msgstr ""
 msgid "The operation lock file %s is not a private regular file."
 msgstr ""
 "El archivo de bloqueo de operaciones %s no es un archivo normal y privado."
+
+#: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
+msgid "Another BigLinux Config window is saving preferences. Try again."
+msgstr ""
+"Otra ventana de BigLinux Config está guardando las preferencias. Inténtelo "
+"de nuevo."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/data/app_registry.py
 msgid "Favorites"

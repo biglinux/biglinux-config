@@ -67,9 +67,9 @@ def test_waits_for_another_window_writing(tmp_path, monkeypatch):
         released.set()
         os.close(fd)
 
-    # Joined before the fixture restores the real settings path, so a late
-    # release never writes there.
-    timer = threading.Timer(0.2, release)
+    # Joined before the test ends, so a release after a failed wait never
+    # writes into the next test's settings.
+    timer = threading.Timer(0.1, release)
     timer.start()
     try:
         up.add_favorite("firefox")
@@ -87,7 +87,7 @@ def test_gives_up_on_a_lock_held_too_long(tmp_path, monkeypatch):
     fd = os.open(tmp_path / "settings.lock", os.O_CREAT | os.O_RDWR, 0o600)
     fcntl.flock(fd, fcntl.LOCK_EX)
     try:
-        with pytest.raises(BlockingIOError):
+        with pytest.raises(TimeoutError):
             up.add_favorite("firefox")
     finally:
         os.close(fd)

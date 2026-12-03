@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from backend import paths
+from i18n import _
 from backend.transactions import atomic_json
 
 _ADDED_KEY = "favorites-added"
@@ -68,7 +69,9 @@ def _update(change) -> None:
                 except BlockingIOError:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
-                        raise
+                        raise TimeoutError(
+                            _("Another BigLinux Config window is saving preferences. Try again.")
+                        ) from None
                     time.sleep(min(0.05, remaining))
             data = _load()
             change(data)
