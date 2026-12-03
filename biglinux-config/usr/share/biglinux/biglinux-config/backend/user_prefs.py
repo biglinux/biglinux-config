@@ -66,9 +66,10 @@ def _update(change) -> None:
                     fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                     break
                 except BlockingIOError:
-                    if time.monotonic() >= deadline:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
                         raise
-                    time.sleep(0.05)
+                    time.sleep(min(0.05, remaining))
             data = _load()
             change(data)
             _save(data)

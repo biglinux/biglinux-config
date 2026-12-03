@@ -67,8 +67,14 @@ def test_waits_for_another_window_writing(tmp_path, monkeypatch):
         released.set()
         os.close(fd)
 
-    threading.Timer(0.2, release).start()
-    up.add_favorite("firefox")
+    # Joined before the fixture restores the real settings path, so a late
+    # release never writes there.
+    timer = threading.Timer(0.2, release)
+    timer.start()
+    try:
+        up.add_favorite("firefox")
+    finally:
+        timer.join()
 
     # It ran after the other writer, and kept that writer's change.
     assert released.is_set()
