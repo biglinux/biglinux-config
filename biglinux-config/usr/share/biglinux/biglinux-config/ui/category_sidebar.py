@@ -8,9 +8,9 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from data.app_registry import CATEGORIES
 from gi.repository import Gtk, Pango
 
+from data.app_registry import CATEGORIES
 from ui import set_label
 
 
