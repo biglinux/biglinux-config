@@ -129,11 +129,21 @@ class AppGrid(Gtk.Box):
         skel_available = has_skel(entry)
 
         # Rich tooltip (source + BigLinux-default hint).
+        name = get_localized_name(entry)
         kind = _("Flatpak application") if is_flatpak else _("Native application")
-        tip = f"{get_localized_name(entry)}\n{kind}"
+        tip = [name, kind]
+        badges = [kind] if is_flatpak else []
         if skel_available:
-            tip += "\n" + _("BigLinux default available")
-        button.set_tooltip_text(tip)
+            tip.append(_("BigLinux default available"))
+            badges.append(_("BigLinux default available"))
+        button.set_tooltip_text("\n".join(tip))
+        # Named by the program alone, with the badges it shows as the
+        # description; read before it, they repeated on every card. A card
+        # without badges says its kind: GTK reads the tooltip, name included,
+        # when the description is empty.
+        set_label(button, name)
+        description = ", ".join(badges) or kind
+        button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [description])
 
         motion = Gtk.EventControllerMotion.new()
         motion.connect("enter", self._on_card_enter, entry, skel_available)
@@ -189,7 +199,7 @@ class AppGrid(Gtk.Box):
 
         content.append(icon_holder)
 
-        name_label = Gtk.Label(label=get_localized_name(entry))
+        name_label = Gtk.Label(label=name)
         name_label.set_ellipsize(Pango.EllipsizeMode.END)
         name_label.set_max_width_chars(20)
         name_label.set_width_chars(10)

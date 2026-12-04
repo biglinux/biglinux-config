@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-config\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-config/issues\n"
-"POT-Creation-Date: 2026-10-07 11:23-0300\n"
+"POT-Creation-Date: 2026-12-03 18:24-0300\n"
 "PO-Revision-Date: 2026-10-07 12:00-0300\n"
 "Last-Translator: Codex (automated translation)\n"
 "Language-Team: Simplified Chinese (China)\n"
@@ -177,6 +177,10 @@ msgstr "已有其他备份、导入或恢复操作正在进行。请等待其完
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
 msgstr ""
+
+#: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
+msgid "Another BigLinux Config window is saving preferences. Try again."
+msgstr "另一个 BigLinux Config 窗口正在保存首选项。请重试。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/data/app_registry.py
 msgid "Favorites"
