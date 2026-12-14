@@ -5,7 +5,6 @@
 # from this commit with the release PKGBUILD, installs it and starts it.
 set -euo pipefail
 src=$(realpath "${1:-$(dirname "$0")/..}")
-out=${2:-}
 
 pacman -Syu --noconfirm --needed base-devel git python python-gobject gtk4 libadwaita \
     dconf dbus python-pytest gettext appstream desktop-file-utils shellcheck namcap
@@ -36,8 +35,3 @@ package=$(find pkgbuild -maxdepth 1 -name 'biglinux-config-*.pkg.tar*' | head -n
 namcap "$package"
 pacman -U --noconfirm "$package"
 as_builder biglinux-config --version
-if [[ -n $out ]]; then
-    # GitHub artifacts reject ":" (from the epoch) in file names.
-    name=$(basename "$package")
-    cp "$package" "$out/${name//:/_}"
-fi
