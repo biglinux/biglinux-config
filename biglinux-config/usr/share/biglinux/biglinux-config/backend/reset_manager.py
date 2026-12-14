@@ -25,6 +25,14 @@ from i18n import _
 
 logger = logging.getLogger("biglinux-config")
 SKEL_ROOT = "/etc/skel"
+# The themes and desktop layouts biglinux-session-and-themes applies, and the
+# ones the installation chose.
+THEMES_ROOT = "/usr/share/biglinux/themes"
+LAYOUTS_ROOT = "/usr/share/biglinux/kdebiglinux"
+DEFAULT_CONFIG = "/etc/big-default-config"
+# "<theme> <layout>" for startkde-biglinux to apply at the next Plasma login,
+# before plasmashell starts, as at the first login.
+LOOK_REQUEST = ".config/big_reset_plasma_look"
 
 
 def pre_reset_dir() -> str:
@@ -173,6 +181,40 @@ class _CancelReset(Exception):
     pass
 
 
+def _shipped_name(records: list[tuple[str, bool]], root: str) -> str | None:
+    """The first record naming a folder BigLinux ships under root.
+
+    A record names its folder on one line; the desktop default may hold it as
+    the second word of "startkde-biglinux <layout>". A name no longer shipped,
+    such as a retired theme, falls through to the next record.
+    """
+    for record, second_word in records:
+        try:
+            with open(record, encoding="utf-8") as source:
+                name = source.read().strip()
+        except FileNotFoundError:
+            continue
+        except (OSError, UnicodeDecodeError) as error:
+            logger.warning("Could not read %s: %s", record, error)
+            return None
+        if second_word and " " in name:
+            name = name.split(" ")[1]
+        if re.fullmatch(r"[A-Za-z0-9_+-][A-Za-z0-9_.+-]*", name) and os.path.isdir(os.path.join(root, name)):
+            return name
+    return None
+
+
+def _biglinux_look() -> tuple[str, str] | None:
+    """The theme and desktop layout in use, else the installation's."""
+    theme = _shipped_name([(os.path.join(paths.home(), ".big_desktop_theme"), False),
+                           (os.path.join(DEFAULT_CONFIG, "theme"), False)], THEMES_ROOT)
+    layout = _shipped_name([(os.path.join(paths.home(), ".kdebiglinux", "lastused"), False),
+                            (os.path.join(DEFAULT_CONFIG, "desktop"), True)], LAYOUTS_ROOT)
+    if theme is None or layout is None:
+        return None
+    return theme, layout
+
+
 def _skel_plan(entry: AppEntry) -> list[tuple[str, str]]:
     plan = []
     for source in entry.skel_paths:
@@ -248,9 +290,18 @@ def _reset_app(entry, mode, backup_first, cancel_event):
         if mode not in (ResetMode.PROGRAM_DEFAULT, ResetMode.BIGLINUX_DEFAULT):
             raise ValueError("Unknown reset mode.")
         plan = _skel_plan(entry) if mode is ResetMode.BIGLINUX_DEFAULT else []
-        if mode is ResetMode.BIGLINUX_DEFAULT and not plan:
+        look = _biglinux_look() if mode is ResetMode.BIGLINUX_DEFAULT and entry.biglinux_look else None
+        if entry.biglinux_look:
+            has_defaults = look is not None
+        else:
+            has_defaults = bool(plan)
+        if mode is ResetMode.BIGLINUX_DEFAULT and not has_defaults:
             raise RuntimeError(_("No BigLinux default settings are available for this application. Nothing was reset."))
         targets = paths.expand_targets(get_reset_paths(entry)) if mode is ResetMode.PROGRAM_DEFAULT else [dst for _, dst in plan]
+        request = os.path.join(paths.home(), LOOK_REQUEST)
+        # Program defaults also drops a request a BigLinux defaults reset left.
+        if look is not None or (entry.biglinux_look and os.path.lexists(request)):
+            targets.append(request)
         if any(paths.safe_removable(target) != target for target in targets):
             raise RuntimeError(_("A settings path is outside your home folder or protected. Nothing was reset."))
         namespaces = []
@@ -271,6 +322,11 @@ def _reset_app(entry, mode, backup_first, cancel_event):
         for source, destination in plan:
             staged = os.path.join(transaction.staging, os.path.relpath(destination, paths.home()))
             _stage_template(source, staged, destination, check_cancel)
+        if look is not None:
+            staged = os.path.join(transaction.staging, LOOK_REQUEST)
+            os.makedirs(os.path.dirname(staged), mode=0o700, exist_ok=True)
+            with open(staged, "w", encoding="utf-8") as output:
+                output.write(" ".join(look) + "\n")
         for destination in targets:
             check_cancel()
             staged = (os.path.join(transaction.staging, os.path.relpath(destination, paths.home()))
@@ -356,12 +412,15 @@ def get_config_size(entry: AppEntry, *, cancel_event=None) -> int:
     return total
 
 
-def has_skel(entry: AppEntry) -> bool:
-    """True when "Restore BigLinux defaults" has a template it would apply.
+def has_biglinux_defaults(entry: AppEntry) -> bool:
+    """True when "Restore BigLinux defaults" has a template or a look to apply.
 
-    Same plan as the reset itself, so the UI never offers a template that the
-    reset would then refuse.
+    Same check as the reset itself, so the UI never offers a reset it would
+    then refuse.
     """
+    if entry.biglinux_look:
+        request = os.path.join(paths.home(), LOOK_REQUEST)
+        return _biglinux_look() is not None and paths.safe_removable(request) == request
     return bool(_skel_plan(entry))
 
 

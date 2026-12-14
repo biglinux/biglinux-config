@@ -30,7 +30,16 @@ games, GNOME Boxes disks and the GTK 3 bookmarks are therefore never reset.
 
 **BigLinux defaults** needs a template in `/etc/skel` that maps to a safe
 destination; without one the option is not offered and nothing is deleted.
-Templates are copied to private staging before any live file changes.
+Templates are copied to private staging before any live file changes. For
+KDE Plasma the reset also asks the next Plasma login to apply the BigLinux
+theme and desktop layout in use, or the installation's where the one in use is
+no longer shipped, as the first login does. Besides the Plasma files the
+backup holds, that login replaces the GTK settings (`~/.config/gtk-3.0`,
+`gtk-4.0`, `xsettingsd`, `~/.gtkrc-2.0`), the saved copy of that layout in
+`~/.kdebiglinux`, the dconf GTK theme and the light or dark choice in GIMP and
+SMPlayer, which the backup does not cover. Under BigStyle it applies only the
+layout. Importing a Plasma backup cancels a request not yet applied.
+Without a shipped theme and layout the option is not offered.
 
 **Program defaults** removes the registered reset paths. For browsers and mail
 clients this includes bookmarks, passwords and local mail: keep the

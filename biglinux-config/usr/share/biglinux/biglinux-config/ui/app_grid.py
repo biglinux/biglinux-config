@@ -14,7 +14,7 @@ from i18n import _
 from ui import app_image, set_label
 from data.app_registry import AppEntry
 from backend.app_detector import get_localized_name
-from backend.reset_manager import has_skel
+from backend.reset_manager import has_biglinux_defaults
 
 
 def _is_flatpak(entry: AppEntry) -> bool:
@@ -126,14 +126,14 @@ class AppGrid(Gtk.Box):
         button.connect("clicked", self._on_card_clicked, entry)
 
         is_flatpak = _is_flatpak(entry)
-        skel_available = has_skel(entry)
+        defaults_available = has_biglinux_defaults(entry)
 
         # Rich tooltip (source + BigLinux-default hint).
         name = get_localized_name(entry)
         kind = _("Flatpak application") if is_flatpak else _("Native application")
         tip = [name, kind]
         badges = [kind] if is_flatpak else []
-        if skel_available:
+        if defaults_available:
             tip.append(_("BigLinux default available"))
             badges.append(_("BigLinux default available"))
         button.set_tooltip_text("\n".join(tip))
@@ -146,7 +146,7 @@ class AppGrid(Gtk.Box):
         button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [description])
 
         motion = Gtk.EventControllerMotion.new()
-        motion.connect("enter", self._on_card_enter, entry, skel_available)
+        motion.connect("enter", self._on_card_enter, entry, defaults_available)
         motion.connect("leave", self._on_card_leave)
         button.add_controller(motion)
 
@@ -187,7 +187,7 @@ class AppGrid(Gtk.Box):
             set_label(fp_badge, _("Flatpak application"))
             icon_holder.add_overlay(fp_badge)
 
-        if skel_available:
+        if defaults_available:
             bl_badge = Gtk.Image.new_from_icon_name("biglinux-symbolic")
             bl_badge.set_pixel_size(16)
             bl_badge.add_css_class("card-badge")
@@ -286,12 +286,12 @@ class AppGrid(Gtk.Box):
         _x: float,
         _y: float,
         entry: AppEntry,
-        skel_available: bool,
+        defaults_available: bool,
     ) -> None:
         if self._on_app_hover:
             kind = _("Flatpak") if _is_flatpak(entry) else _("Native")
             parts = [get_localized_name(entry), kind]
-            if skel_available:
+            if defaults_available:
                 parts.append(_("BigLinux default available"))
             self._on_app_hover(" · ".join(parts))
 

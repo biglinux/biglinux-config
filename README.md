@@ -31,7 +31,8 @@ keep in dconf.
 ## Features
 
 - **Restore BigLinux defaults** — copy back the settings that BigLinux ships in
-  `/etc/skel`, only for the files registered for that application.
+  `/etc/skel`, only for the files registered for that application; for KDE
+  Plasma, reapply the BigLinux theme and desktop layout in use at the next login.
 - **Restore program defaults** — remove an application's settings so it starts
   again with its own defaults. This removes everything in the registered
   folders — for browsers and mail clients that includes bookmarks, passwords and

@@ -115,11 +115,11 @@ def test_oversized_export_fails_before_writing(fake_home, tmp_path):
     bm._check_export_limits(records, total)  # default limits accept it
 
 
-def test_has_skel_matches_the_reset_plan(fake_home, fake_skel, monkeypatch):
+def test_defaults_offer_matches_reset_plan(fake_home, fake_skel, monkeypatch):
     monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
     make_tree(fake_skel / ".config", {})
     # A dangling template link: offering it would make the reset fail.
     (fake_skel / ".config/apprc").symlink_to("/nonexistent/apprc")
     entry = AppEntry(app_id="app", name="App", icon="", binary="/bin/true", category="system",
                      config_paths=["~/.config/apprc"], skel_paths=[str(fake_skel / ".config/apprc")])
-    assert rm.has_skel(entry) == bool(rm._skel_plan(entry)) is False
+    assert rm.has_biglinux_defaults(entry) == bool(rm._skel_plan(entry)) is False

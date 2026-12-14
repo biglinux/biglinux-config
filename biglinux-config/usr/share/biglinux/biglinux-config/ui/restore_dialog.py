@@ -34,7 +34,7 @@ from backend.reset_manager import (
     get_running_pids,
     get_config_size,
     has_config,
-    has_skel,
+    has_biglinux_defaults,
     kill_app,
     reset_app,
 )
@@ -68,7 +68,7 @@ def show_restore_dialog(
             if cancel.is_set():
                 return None
             sizes[target] = get_config_size(replace(entry, config_paths=[target]), cancel_event=cancel)
-        return has_config(entry), has_config(entry, for_reset=True), has_skel(entry), sizes
+        return has_config(entry), has_config(entry, for_reset=True), has_biglinux_defaults(entry), sizes
 
     def done(snapshot):
         loading.force_close()
@@ -83,7 +83,7 @@ def show_restore_dialog(
 
 
 def _present_restore_options(parent, entry, on_complete, snapshot):
-    config_exists, reset_exists, skel_exists, path_sizes = snapshot
+    config_exists, reset_exists, defaults_exist, path_sizes = snapshot
     existing_paths = list(path_sizes)
     total_size = sum(path_sizes.values())
 
@@ -150,7 +150,7 @@ def _present_restore_options(parent, entry, on_complete, snapshot):
     content_box.append(head_box)
 
     # ── Empty state ──
-    if not config_exists and not skel_exists:
+    if not config_exists and not defaults_exist:
         status = Adw.StatusPage()
         status.set_icon_name("folder-symbolic")
         status.set_title(_("Nothing to restore"))
@@ -219,7 +219,7 @@ def _present_restore_options(parent, entry, on_complete, snapshot):
     restore_group.set_description(
         _("These actions replace only the registered reset paths; backup data may cover additional folders."))
 
-    if skel_exists:
+    if defaults_exist:
         restore_group.add(_action_row(
             "biglinux-symbolic",
             _("BigLinux defaults"),
@@ -228,7 +228,7 @@ def _present_restore_options(parent, entry, on_complete, snapshot):
                                    on_complete, config_exists),
         ))
 
-    if reset_exists or not skel_exists:
+    if reset_exists or not defaults_exist:
         restore_group.add(_action_row(
             "restore-default-symbolic",
             _("Program defaults"),
