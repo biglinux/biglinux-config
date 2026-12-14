@@ -45,6 +45,8 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s은(는) 보호되어 있거나 심볼릭 링크인 폴더 안에 있습니다. 안전을 위해 백업"
+"할 수 없습니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -61,6 +63,8 @@ msgstr "파일 이름 %r은(는) 백업에 저장할 수 없습니다."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s 파일 크기는 %(size)s입니다. %(limit)s보다 큰 파일은 백업할 수 없습"
+"니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -68,6 +72,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"이 설정은 백업 하나에 담기에 너무 큽니다(%(count)d개 항목, %(size)s). 한 번"
+"에 내보내는 애플리케이션 수를 줄이세요."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -78,11 +84,12 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"링크 %(count)d개가 홈 폴더 밖을 가리켜 포함하지 않았습니다: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
-msgstr ""
+msgstr "%s의 데스크톱 설정이 너무 커서 백업할 수 없습니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -119,7 +126,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "%s의 데스크톱 설정을 변경하지 못했습니다."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 85
@@ -151,6 +158,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"BigLinux 기본값에 안전하게 복사할 수 없는 %s이(가) 있습니다. 아무것도 초기화"
+"하지 않았습니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -187,7 +196,7 @@ msgstr "자동 복구가 완료되지 않았습니다. 이전 파일은 %s에 �
 #, python-format
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
-msgstr ""
+msgstr "작업은 끝났지만 임시 파일을 %s에서 제거하지 못했습니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -198,7 +207,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "작업 잠금 파일 %s이(가) 개인 일반 파일이 아닙니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -273,20 +282,20 @@ msgstr "데스크톱 환경"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "설정 복원을 사용하려면 Python 3.12 이상이 필요합니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
-msgstr ""
+msgstr "설정 복원은 sudo나 root가 아닌 데스크톱 사용자로 실행하세요."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "PyGObject, GTK 4, libadwaita를 설치하세요: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "설정 복원을 사용하려면 GTK 4.12와 libadwaita 1.6 이상이 필요합니다."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -1016,7 +1025,7 @@ msgstr "BigLinux 백업 (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "파일 관리자를 열지 못했습니다"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1293,11 +1302,11 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "로그아웃하지 못했습니다"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
-msgstr ""
+msgstr "설정 복원을 마치려면 시스템 메뉴에서 로그아웃하세요."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

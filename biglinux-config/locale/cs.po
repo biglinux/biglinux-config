@@ -45,6 +45,8 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s je chráněný nebo leží ve složce, která je symbolickým odkazem. Z "
+"bezpečnostních důvodů jej nelze zálohovat."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -61,6 +63,7 @@ msgstr "Název souboru %r nelze uložit do zálohy."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s má velikost %(size)s; soubory větší než %(limit)s nelze zálohovat."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -68,6 +71,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Tato nastavení jsou na jednu zálohu příliš velká (%(size)s v %(count)d "
+"položkách). Exportujte méně aplikací najednou."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -78,13 +83,17 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d odkaz vede mimo vaši domovskou složku a nebyl zahrnut: %(paths)s"
 msgstr[1] ""
+"%(count)d odkazy vedou mimo vaši domovskou složku a nebyly zahrnuty: "
+"%(paths)s"
 msgstr[2] ""
+"%(count)d odkazů vede mimo vaši domovskou složku a nebylo zahrnuto: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
-msgstr ""
+msgstr "Nastavení pracovního prostředí v %s jsou na zálohu příliš velká."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -120,7 +129,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Nepodařilo se změnit nastavení pracovního prostředí v %s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 89
@@ -151,6 +160,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"Výchozí nastavení BigLinuxu obsahují %s, které nelze bezpečně zkopírovat. "
+"Nic nebylo obnoveno."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -187,6 +198,7 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Operace skončila, ale její dočasné soubory se nepodařilo odstranit z %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -198,7 +210,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "Zámkový soubor operací %s není soukromý běžný soubor."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -272,20 +284,22 @@ msgstr "Pracovní prostředí"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Obnovení nastavení vyžaduje Python 3.12 nebo novější."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Spouštějte Obnovení nastavení jako svůj uživatel pracovního prostředí, ne "
+"přes sudo nebo jako root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Nainstalujte PyGObject, GTK 4 a libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "Obnovení nastavení vyžaduje GTK 4.12 a libadwaita 1.6 nebo novější."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -980,7 +994,7 @@ msgstr "Zálohy BigLinuxu (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Nepodařilo se otevřít správce souborů"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1285,11 +1299,11 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Nepodařilo se odhlásit"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
-msgstr ""
+msgstr "Odhlaste se ze systémové nabídky, abyste dokončili obnovení nastavení."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

@@ -34,6 +34,7 @@ from backend.archive_policy import (
 from backend.transactions import (
     FileTransaction, cleanup_warning, fsync_directory, operation_lock, recovery_message,
 )
+from backend.reset_manager import LOOK_REQUEST
 from data.app_registry import APP_REGISTRY, AppEntry
 from i18n import _, ngettext
 
@@ -756,6 +757,11 @@ def _import_backup(archive_path, selected_app_ids=None, progress_callback=None,
                 if not os.path.lexists(staged):
                     raise BackupError(f"Selected root was not staged: {root}")
                 transaction.replace(os.path.join(paths.home(), root), staged)
+            # The imported settings replace those a BigLinux defaults reset left
+            # for the next login to apply.
+            request = os.path.join(paths.home(), LOOK_REQUEST)
+            if any(e.biglinux_look for e in APP_REGISTRY if e.app_id in ids) and os.path.lexists(request):
+                transaction.replace(request, None)
             _apply_dconf(manifest, texts, ids, transaction, check_cancel)
             check_cancel()
             # Commit is complete. Cleanup failure cannot trigger rollback after

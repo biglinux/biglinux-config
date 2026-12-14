@@ -47,6 +47,8 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s este protejat sau se află într-un dosar care este o legătură simbolică. "
+"Din motive de siguranță, nu poate fi inclus în copia de siguranță."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -63,6 +65,8 @@ msgstr "Numele de fișier %r nu poate fi stocat într-o copie de siguranță."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s are %(size)s; fișierele mai mari de %(limit)s nu pot fi incluse "
+"în copia de siguranță."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -70,6 +74,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Aceste setări sunt prea mari pentru o singură copie de siguranță (%(size)s "
+"în %(count)d elemente). Exportați mai puține aplicații odată."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -80,13 +86,20 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d legătură indică în afara dosarului personal și nu a fost inclusă: "
+"%(paths)s"
 msgstr[1] ""
+"%(count)d legături indică în afara dosarului personal și nu au fost incluse: "
+"%(paths)s"
 msgstr[2] ""
+"%(count)d de legături indică în afara dosarului personal și nu au fost "
+"incluse: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
 msgstr ""
+"Setările mediului desktop din %s sunt prea mari pentru copia de siguranță."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -124,7 +137,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Nu s-au putut modifica setările mediului desktop din %s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 85
@@ -155,6 +168,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"Setările implicite BigLinux conțin %s, care nu poate fi copiat în siguranță. "
+"Nu s-a resetat nimic."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -193,6 +208,8 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Operațiunea s-a încheiat, dar fișierele ei temporare nu au putut fi "
+"eliminate din %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -205,6 +222,7 @@ msgstr ""
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
 msgstr ""
+"Fișierul de blocare a operațiunilor %s nu este un fișier obișnuit privat."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -279,20 +297,23 @@ msgstr "Mediu desktop"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Restaurare setări necesită Python 3.12 sau o versiune mai nouă."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Rulați Restaurare setări ca utilizator al desktopului, nu cu sudo sau ca "
+"root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Instalați PyGObject, GTK 4 și libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
 msgstr ""
+"Restaurare setări necesită GTK 4.12 și libadwaita 1.6 sau versiuni mai noi."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -1035,7 +1056,7 @@ msgstr "Copii de siguranță BigLinux (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Nu s-a putut deschide gestionarul de fișiere"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1318,11 +1339,12 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Nu s-a putut face deconectarea"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
 msgstr ""
+"Deconectați-vă din meniul de sistem pentru a finaliza restaurarea setărilor."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

@@ -47,6 +47,8 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s je zaštićen ili se nalazi u mapi koja je simbolička poveznica. Iz "
+"sigurnosnih razloga ne može se sigurnosno kopirati."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -63,6 +65,8 @@ msgstr "Naziv datoteke %r nije moguće pohraniti u sigurnosnu kopiju."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s ima %(size)s; datoteke veće od %(limit)s ne mogu se sigurnosno "
+"kopirati."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -70,6 +74,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Ove su postavke prevelike za jednu sigurnosnu kopiju (%(size)s u %(count)d "
+"stavki). Izvezite manje aplikacija odjednom."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -80,13 +86,19 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d poveznica pokazuje izvan vaše osobne mape i nije uključena: "
+"%(paths)s"
 msgstr[1] ""
+"%(count)d poveznice pokazuju izvan vaše osobne mape i nisu uključene: "
+"%(paths)s"
 msgstr[2] ""
+"%(count)d poveznica pokazuje izvan vaše osobne mape i nije uključeno: "
+"%(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
-msgstr ""
+msgstr "Postavke radnog okruženja u %s prevelike su za sigurnosnu kopiju."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -122,7 +134,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Nije moguće promijeniti postavke radnog okruženja u %s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 89
@@ -154,6 +166,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"Zadane postavke BigLinuxa sadrže %s, koji se ne može sigurno kopirati. Ništa "
+"nije vraćeno na zadane postavke."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -192,6 +206,8 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Radnja je završena, ali njezine privremene datoteke nije bilo moguće "
+"ukloniti iz %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -203,7 +219,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "Datoteka zaključavanja radnji %s nije privatna obična datoteka."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -278,20 +294,22 @@ msgstr "Radno okruženje"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Vraćanje postavki zahtijeva Python 3.12 ili noviji."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Pokrenite Vraćanje postavki kao korisnik svoje radne površine, ne sa sudo "
+"ili kao root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Instalirajte PyGObject, GTK 4 i libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "Vraćanje postavki zahtijeva GTK 4.12 i libadwaita 1.6 ili novije."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -943,7 +961,7 @@ msgstr "Sigurnosne kopije BigLinuxa (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Nije moguće otvoriti upravitelj datoteka"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1229,11 +1247,12 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Nije moguće odjaviti se"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
 msgstr ""
+"Odjavite se putem izbornika sustava kako biste dovršili vraćanje postavki."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

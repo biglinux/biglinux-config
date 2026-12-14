@@ -7,6 +7,7 @@ import subprocess
 import shutil
 import tempfile
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -73,18 +74,18 @@ def test_biglinux_default_refuses_structural_skel(fake_home, fake_skel, monkeypa
     assert (fake_home / ".config" / "firefox" / "prefs.js").read_text() == "keepme"
 
 
-def test_has_skel_false_for_structural(fake_home, fake_skel, monkeypatch):
+def test_no_defaults_for_structural_skel(fake_home, fake_skel, monkeypatch):
     monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
     make_tree(fake_skel / ".config", {"x": "y"})
     entry = _entry(skel=[str(fake_skel / ".config")])
-    assert rm.has_skel(entry) is False
+    assert rm.has_biglinux_defaults(entry) is False
 
 
-def test_has_skel_true_for_specific(fake_home, fake_skel, monkeypatch):
+def test_defaults_for_specific_skel(fake_home, fake_skel, monkeypatch):
     monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
     make_tree(fake_skel / ".config", {"apprc": "y"})
     entry = _entry(skel=[str(fake_skel / ".config" / "apprc")])
-    assert rm.has_skel(entry) is True
+    assert rm.has_biglinux_defaults(entry) is True
 
 
 def test_skel_outside_root_ignored(fake_home, fake_skel, tmp_path, monkeypatch):
@@ -92,7 +93,92 @@ def test_skel_outside_root_ignored(fake_home, fake_skel, tmp_path, monkeypatch):
     outside = tmp_path / "outside" / "evil"
     make_tree(outside.parent, {"evil": "x"})
     entry = _entry(skel=[str(outside)])
-    assert rm.has_skel(entry) is False
+    assert rm.has_biglinux_defaults(entry) is False
+
+
+@pytest.fixture
+def look(tmp_path, monkeypatch):
+    """Shipped themes and layouts and the installation's choice of them."""
+    make_tree(tmp_path / "themes", {"biglinux": {}, "biglinux-dark": {}})
+    make_tree(tmp_path / "kdebiglinux", {"new": {}, "classic": {}})
+    make_tree(tmp_path / "defaults", {"theme": "biglinux\n", "desktop": "new\n"})
+    monkeypatch.setattr(rm, "THEMES_ROOT", str(tmp_path / "themes"))
+    monkeypatch.setattr(rm, "LAYOUTS_ROOT", str(tmp_path / "kdebiglinux"))
+    monkeypatch.setattr(rm, "DEFAULT_CONFIG", str(tmp_path / "defaults"))
+    return tmp_path / "defaults"
+
+
+def _look_entry(fake_skel):
+    return replace(_entry(config=["~/.config/apprc"], skel=[str(fake_skel / ".config" / "apprc")]),
+                   biglinux_look=True)
+
+
+@pytest.mark.parametrize("theme, layout, desktop, expected", [
+    (None, None, "new", "biglinux new"),
+    (None, None, "startkde-biglinux new", "biglinux new"),
+    ("biglinux-dark", "classic", "new", "biglinux-dark classic"),
+    ("orchis", "kunity", "new", "biglinux new"),
+    ("../themes/biglinux-dark", "", "new", "biglinux new"),
+])
+def test_biglinux_default_requests_look_in_use(fake_home, fake_skel, look, monkeypatch, theme, layout, desktop, expected):
+    monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
+    (look / "desktop").write_text(desktop + "\n")
+    make_tree(fake_skel / ".config", {"apprc": "SKEL"})
+    make_tree(fake_home / ".config", {"apprc": "USER", "big_reset_plasma_look": "old request\n"})
+    if theme is not None:
+        (fake_home / ".big_desktop_theme").write_text(theme + "\n")
+    if layout is not None:
+        make_tree(fake_home / ".kdebiglinux", {"lastused": layout + "\n"})
+    res = rm.reset_app(_look_entry(fake_skel), ResetMode.BIGLINUX_DEFAULT)
+    assert res.status is ResetStatus.SUCCESS
+    assert (fake_home / ".config" / "apprc").read_text() == "SKEL"
+    assert (fake_home / ".config" / "big_reset_plasma_look").read_text() == expected + "\n"
+
+
+@pytest.mark.parametrize("theme, desktop", [(None, None), ("missing", "new"), ("biglinux", "missing")])
+def test_biglinux_default_needs_shipped_look(fake_home, fake_skel, look, monkeypatch, theme, desktop):
+    monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
+    make_tree(fake_skel / ".config", {"apprc": "SKEL"})
+    make_tree(fake_home / ".config", {"apprc": "USER"})
+    for name, text in (("theme", theme), ("desktop", desktop)):
+        if text is None:
+            (look / name).unlink()
+        else:
+            (look / name).write_text(text + "\n")
+    entry = _look_entry(fake_skel)
+    assert rm.has_biglinux_defaults(entry) is False
+    res = rm.reset_app(entry, ResetMode.BIGLINUX_DEFAULT)
+    assert res.status is ResetStatus.FAILED
+    assert (fake_home / ".config" / "apprc").read_text() == "USER"
+    assert not (fake_home / ".config" / "big_reset_plasma_look").exists()
+
+
+def test_program_default_drops_look_request(fake_home, fake_skel, look):
+    make_tree(fake_home / ".config", {"apprc": "USER", "big_reset_plasma_look": "biglinux new\n"})
+    res = rm.reset_app(_look_entry(fake_skel), ResetMode.PROGRAM_DEFAULT)
+    assert res.status is ResetStatus.SUCCESS
+    assert not (fake_home / ".config" / "apprc").exists()
+    assert not (fake_home / ".config" / "big_reset_plasma_look").exists()
+
+
+def test_import_drops_look_request(fake_home, fake_skel, look, monkeypatch):
+    import backend.backup_manager as bm
+    monkeypatch.setattr(rm, "SKEL_ROOT", str(fake_skel))
+    make_tree(fake_skel / ".config", {"apprc": "SKEL"})
+    make_tree(fake_home / ".config", {"apprc": "MINE"})
+    monkeypatch.setattr(bm, "APP_REGISTRY", [_look_entry(fake_skel)])
+    res = rm.reset_app(_look_entry(fake_skel), ResetMode.BIGLINUX_DEFAULT, backup_first=True)
+    assert (fake_home / ".config" / "big_reset_plasma_look").exists()
+    restored = bm.import_backup(res.backup_path)
+    assert restored.success, restored.message
+    assert (fake_home / ".config" / "apprc").read_text() == "MINE"
+    assert not (fake_home / ".config" / "big_reset_plasma_look").exists()
+
+
+def test_no_look_through_linked_config(fake_home, fake_skel, look, tmp_path):
+    make_tree(tmp_path / "dotfiles", {"apprc": "USER"})
+    (fake_home / ".config").symlink_to(tmp_path / "dotfiles")
+    assert rm.has_biglinux_defaults(_look_entry(fake_skel)) is False
 
 
 # --------------------------------------------------------------------------- #

@@ -45,6 +45,8 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s on suojattu tai sijaitsee kansiossa, joka on symbolinen linkki. "
+"Turvallisuussyistä sitä ei voi varmuuskopioida."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -61,6 +63,8 @@ msgstr "Tiedostonimeä %r ei voi tallentaa varmuuskopioon."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s on kooltaan %(size)s; yli %(limit)s:n tiedostoja ei voi "
+"varmuuskopioida."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -68,6 +72,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Nämä asetukset ovat liian suuria yhteen varmuuskopioon (%(size)s, %(count)d "
+"kohdetta). Vie vähemmän sovelluksia kerralla."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -78,12 +84,17 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d linkki osoittaa kotikansiosi ulkopuolelle eikä sitä otettu mukaan: "
+"%(paths)s"
 msgstr[1] ""
+"%(count)d linkkiä osoittaa kotikansiosi ulkopuolelle eikä niitä otettu "
+"mukaan: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
 msgstr ""
+"Työpöydän asetukset sijainnissa %s ovat liian suuria varmuuskopioitaviksi."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -120,7 +131,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Työpöydän asetuksia sijainnissa %s ei voitu muuttaa."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 89
@@ -152,6 +163,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"BigLinuxin oletukset sisältävät kohteen %s, jota ei voi kopioida "
+"turvallisesti. Mitään ei palautettu oletuksiin."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -189,6 +202,8 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Toiminto valmistui, mutta sen väliaikaisia tiedostoja ei voitu poistaa "
+"sijainnista %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -200,7 +215,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "Toimintojen lukitustiedosto %s ei ole yksityinen tavallinen tiedosto."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -274,20 +289,23 @@ msgstr "Työpöytäympäristö"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Palauta asetukset vaatii Pythonin 3.12 tai uudemman."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Suorita Palauta asetukset työpöytäkäyttäjänäsi, ei sudolla tai pääkäyttäjänä "
+"(root)."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Asenna PyGObject, GTK 4 ja libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
 msgstr ""
+"Palauta asetukset vaatii GTK 4.12:n ja libadwaita 1.6:n tai uudemmat versiot."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -1049,7 +1067,7 @@ msgstr "BigLinux-varmuuskopiot (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Tiedostonhallintaa ei voitu avata"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1345,11 +1363,12 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Uloskirjautuminen epäonnistui"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
 msgstr ""
+"Kirjaudu ulos järjestelmävalikosta viimeistelläksesi asetusten palauttamisen."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

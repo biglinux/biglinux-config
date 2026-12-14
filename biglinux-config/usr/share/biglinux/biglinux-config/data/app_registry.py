@@ -23,6 +23,8 @@ class AppEntry:
     category: str  # must match a CATEGORIES key
     config_paths: list[str]  # paths relative to $HOME (~ prefix)
     skel_paths: list[str] = field(default_factory=list)  # /etc/skel/ sources
+    # BigLinux defaults also applies the BigLinux theme and desktop layout in use.
+    biglinux_look: bool = False
     process_name: str = ""  # display/legacy metadata; never used as a kill fallback
     is_de: bool = False  # desktop-environment full reset
     logout_required: bool = False  # needs session restart after reset
@@ -1265,6 +1267,7 @@ APP_REGISTRY: list[AppEntry] = [
             "~/.config/plasmarc",
             "~/.config/plasmashellrc",
             "~/.config/kwinrc",
+            "~/.config/big_enabled_plasma_keyboard",
             "~/.config/kwinrulesrc",
             "~/.config/kdeglobals",
             "~/.config/kglobalshortcutsrc",
@@ -1290,11 +1293,7 @@ APP_REGISTRY: list[AppEntry] = [
         # would wipe every other application's configuration.  List only the
         # specific KDE files/dirs BigLinux ships in /etc/skel.
         skel_paths=[
-            "/etc/skel/.config/plasmarc",
-            "/etc/skel/.config/plasmashellrc",
-            "/etc/skel/.config/kwinrc",
             "/etc/skel/.config/kwinrulesrc",
-            "/etc/skel/.config/kdeglobals",
             "/etc/skel/.config/kglobalshortcutsrc",
             "/etc/skel/.config/kcminputrc",
             "/etc/skel/.config/kscreenlockerrc",
@@ -1308,6 +1307,7 @@ APP_REGISTRY: list[AppEntry] = [
             "/etc/skel/.local/share/konsole",
             "/etc/skel/.local/share/dolphin",
         ],
+        biglinux_look=True,
         is_de=True,
         logout_required=True,
         process_name="plasmashell",
