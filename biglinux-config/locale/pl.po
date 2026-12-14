@@ -47,6 +47,9 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s jest chroniony lub znajduje się w folderze będącym dowiązaniem "
+"symbolicznym. Ze względów bezpieczeństwa nie można utworzyć jego kopii "
+"zapasowej."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -63,6 +66,8 @@ msgstr "Nazwy pliku %r nie można zapisać w kopii zapasowej."
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"~/%(path)s ma rozmiar %(size)s; nie można tworzyć kopii zapasowych plików "
+"większych niż %(limit)s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -70,6 +75,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Te ustawienia są zbyt duże na jedną kopię zapasową (%(size)s w %(count)d "
+"elementach). Eksportuj mniej aplikacji naraz."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -80,13 +87,21 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d dowiązanie wskazuje poza twój folder domowy i nie zostało "
+"dołączone: %(paths)s"
 msgstr[1] ""
+"%(count)d dowiązania wskazują poza twój folder domowy i nie zostały "
+"dołączone: %(paths)s"
 msgstr[2] ""
+"%(count)d dowiązań wskazuje poza twój folder domowy i nie zostało "
+"dołączonych: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
 msgstr ""
+"Ustawienia środowiska graficznego w %s są zbyt duże, aby utworzyć ich kopię "
+"zapasową."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -123,7 +138,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Nie udało się zmienić ustawień środowiska graficznego w %s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 85
@@ -154,6 +169,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"Domyślne ustawienia BigLinux zawierają %s, którego nie można bezpiecznie "
+"skopiować. Niczego nie przywrócono."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -193,6 +210,8 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Operacja została zakończona, ale nie udało się usunąć jej plików "
+"tymczasowych z %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -204,7 +223,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "Plik blokady operacji %s nie jest prywatnym zwykłym plikiem."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -278,20 +297,22 @@ msgstr "Środowisko graficzne"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Przywracanie ustawień wymaga Pythona 3.12 lub nowszego."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Uruchamiaj Przywracanie ustawień jako użytkownik pulpitu, a nie przez sudo "
+"ani jako root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Zainstaluj PyGObject, GTK 4 i libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "Przywracanie ustawień wymaga GTK 4.12 i libadwaita 1.6 lub nowszych."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -946,7 +967,7 @@ msgstr "Kopie zapasowe BigLinux (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Nie udało się otworzyć menedżera plików"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1241,11 +1262,11 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Nie udało się wylogować"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
-msgstr ""
+msgstr "Wyloguj się z menu systemowego, aby dokończyć przywracanie ustawień."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

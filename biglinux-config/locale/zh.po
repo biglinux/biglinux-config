@@ -41,7 +41,7 @@ msgstr "详细信息：%s"
 msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
-msgstr ""
+msgstr "%s 受保护，或位于一个符号链接文件夹中。出于安全考虑，无法备份它。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -57,7 +57,7 @@ msgstr "无法将文件名 %r 存入备份。"
 #, python-format
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
-msgstr ""
+msgstr "~/%(path)s 大小为 %(size)s；大于 %(limit)s 的文件无法备份。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -65,6 +65,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"这些设置太大，无法放入一个备份（%(count)d 个项目共 %(size)s）。请每次导出较少"
+"的应用程序。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -74,12 +76,12 @@ msgid ""
 msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
-msgstr[0] ""
+msgstr[0] "%(count)d 个链接指向主文件夹之外，未被包含：%(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
-msgstr ""
+msgstr "%s 中的桌面设置太大，无法备份。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -110,7 +112,7 @@ msgstr "此备份试图更改不属于 %(app)s 的桌面设置（%(path)s）。�
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "无法更改 %s 中的桌面设置。"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 85
@@ -138,7 +140,7 @@ msgstr "无法检查 Flatpak 应用程序是否正在运行。"
 msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
-msgstr ""
+msgstr "BigLinux 默认设置包含无法安全复制的 %s。未重置任何内容。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -169,7 +171,7 @@ msgstr "自动恢复未完成。您之前的文件保存在 %s 中。"
 #, python-format
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
-msgstr ""
+msgstr "操作已完成，但无法从 %s 中删除其临时文件。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -179,7 +181,7 @@ msgstr "已有其他备份、导入或恢复操作正在进行。请等待其完
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "操作锁文件 %s 不是私有的普通文件。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -253,20 +255,20 @@ msgstr "桌面环境"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "“恢复设置”需要 Python 3.12 或更高版本。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
-msgstr ""
+msgstr "请以桌面用户身份运行“恢复设置”，不要使用 sudo 或以 root 身份运行。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "请安装 PyGObject、GTK 4 和 libadwaita：%s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "“恢复设置”需要 GTK 4.12 和 libadwaita 1.6 或更高版本。"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -991,7 +993,7 @@ msgstr "BigLinux 备份 (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "无法打开文件管理器"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1263,11 +1265,11 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "无法注销"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
-msgstr ""
+msgstr "请从系统菜单注销，以完成设置的恢复。"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

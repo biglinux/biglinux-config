@@ -43,6 +43,7 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"%s מוגן או נמצא בתוך תיקייה שהיא קישור סמלי. מטעמי אבטחה לא ניתן לגבות אותו."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -58,7 +59,7 @@ msgstr "לא ניתן לשמור בגיבוי את שם הקובץ %r."
 #, python-format
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
-msgstr ""
+msgstr "~/%(path)s בגודל %(size)s; לא ניתן לגבות קבצים גדולים מ־%(limit)s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -66,6 +67,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"ההגדרות האלה גדולות מדי לגיבוי אחד (%(size)s ב־%(count)d פריטים). יש לייצא "
+"פחות יישומים בכל פעם."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -75,15 +78,15 @@ msgid ""
 msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(count)d קישור מצביע אל מחוץ לתיקיית הבית ולא נכלל: %(paths)s"
+msgstr[1] "%(count)d קישורים מצביעים אל מחוץ לתיקיית הבית ולא נכללו: %(paths)s"
+msgstr[2] "%(count)d קישורים מצביעים אל מחוץ לתיקיית הבית ולא נכללו: %(paths)s"
+msgstr[3] "%(count)d קישורים מצביעים אל מחוץ לתיקיית הבית ולא נכללו: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
-msgstr ""
+msgstr "הגדרות שולחן העבודה שב־%s גדולות מדי לגיבוי."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -116,7 +119,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "לא ניתן לשנות את הגדרות שולחן העבודה שב־%s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 89
@@ -146,6 +149,7 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"ברירות המחדל של BigLinux מכילות את %s, שלא ניתן להעתיק בבטחה. לא אופס דבר."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -176,7 +180,7 @@ msgstr "השחזור האוטומטי לא הושלם. הקבצים הקודמי
 #, python-format
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
-msgstr ""
+msgstr "הפעולה הסתיימה, אך לא ניתן להסיר את הקבצים הזמניים שלה מ־%s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -186,7 +190,7 @@ msgstr "כבר מתבצע גיבוי, ייבוא או שחזור אחר. יש ל
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
-msgstr ""
+msgstr "קובץ הנעילה של הפעולות %s אינו קובץ רגיל פרטי."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -260,20 +264,21 @@ msgstr "סביבת שולחן עבודה"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "„שחזור הגדרות” דורש Python 3.12 ומעלה."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"יש להפעיל את „שחזור הגדרות” כמשתמש שולחן העבודה שלך, לא עם sudo או כ־root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "יש להתקין את PyGObject, GTK 4 ו־libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
-msgstr ""
+msgstr "„שחזור הגדרות” דורש GTK 4.12 ו־libadwaita 1.6 ומעלה."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -920,7 +925,7 @@ msgstr "גיבויי BigLinux ‏(*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "לא ניתן לפתוח את מנהל הקבצים"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1204,11 +1209,11 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "לא ניתן לצאת מהחשבון"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
-msgstr ""
+msgstr "יש לצאת מהחשבון דרך תפריט המערכת כדי להשלים את שחזור ההגדרות."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76

@@ -46,6 +46,9 @@ msgid ""
 "%s is protected or inside a folder that is a symbolic link. For safety, it "
 "cannot be backed up."
 msgstr ""
+"Το %s είναι προστατευμένο ή βρίσκεται σε φάκελο που είναι συμβολικός "
+"σύνδεσμος. Για λόγους ασφαλείας, δεν μπορεί να συμπεριληφθεί σε αντίγραφο "
+"ασφαλείας."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -63,6 +66,8 @@ msgstr "Το όνομα αρχείου %r δεν μπορεί να αποθηκ�
 msgid ""
 "~/%(path)s is %(size)s; files larger than %(limit)s cannot be backed up."
 msgstr ""
+"Το ~/%(path)s έχει μέγεθος %(size)s· αρχεία μεγαλύτερα από %(limit)s δεν "
+"μπορούν να συμπεριληφθούν σε αντίγραφο ασφαλείας."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -70,6 +75,8 @@ msgid ""
 "These settings are too large for one backup (%(size)s in %(count)d items). "
 "Export fewer applications at a time."
 msgstr ""
+"Αυτές οι ρυθμίσεις είναι πολύ μεγάλες για ένα αντίγραφο ασφαλείας (%(size)s "
+"σε %(count)d στοιχεία). Εξαγάγετε λιγότερες εφαρμογές κάθε φορά."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
@@ -80,12 +87,18 @@ msgid_plural ""
 "%(count)d links point outside your home folder and were not included: "
 "%(paths)s"
 msgstr[0] ""
+"%(count)d σύνδεσμος δείχνει εκτός του προσωπικού σας φακέλου και δεν "
+"συμπεριλήφθηκε: %(paths)s"
 msgstr[1] ""
+"%(count)d σύνδεσμοι δείχνουν εκτός του προσωπικού σας φακέλου και δεν "
+"συμπεριλήφθηκαν: %(paths)s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "The desktop settings in %s are too large to back up."
 msgstr ""
+"Οι ρυθμίσεις της επιφάνειας εργασίας στο %s είναι πολύ μεγάλες για αντίγραφο "
+"ασφαλείας."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 msgid "Choose a backup destination outside the selected applications' folders."
@@ -124,7 +137,7 @@ msgstr ""
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/backup_manager.py
 #, python-format
 msgid "Could not change the desktop settings in %s."
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αλλαγή των ρυθμίσεων της επιφάνειας εργασίας στο %s."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 89
@@ -157,6 +170,8 @@ msgid ""
 "The BigLinux default contains %s, which cannot be copied safely. Nothing was "
 "reset."
 msgstr ""
+"Οι προεπιλογές του BigLinux περιέχουν το %s, το οποίο δεν μπορεί να "
+"αντιγραφεί με ασφάλεια. Δεν έγινε καμία επαναφορά στις προεπιλογές."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/reset_manager.py
 msgid ""
@@ -198,6 +213,8 @@ msgstr ""
 msgid ""
 "The operation finished, but its temporary files could not be removed from %s."
 msgstr ""
+"Η λειτουργία ολοκληρώθηκε, αλλά δεν ήταν δυνατή η αφαίρεση των προσωρινών "
+"αρχείων της από το %s."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/transactions.py
 msgid ""
@@ -210,6 +227,7 @@ msgstr ""
 #, python-format
 msgid "The operation lock file %s is not a private regular file."
 msgstr ""
+"Το αρχείο κλειδώματος λειτουργιών %s δεν είναι ιδιωτικό κανονικό αρχείο."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/backend/user_prefs.py
 msgid "Another BigLinux Config window is saving preferences. Try again."
@@ -285,20 +303,24 @@ msgstr "Περιβάλλον επιφάνειας εργασίας"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires Python 3.12 or newer."
-msgstr ""
+msgstr "Η Επαναφορά ρυθμίσεων απαιτεί Python 3.12 ή νεότερη έκδοση."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Run Restore Settings as your desktop user, not with sudo or as root."
 msgstr ""
+"Εκτελέστε την Επαναφορά ρυθμίσεων ως χρήστης της επιφάνειας εργασίας, όχι με "
+"sudo ή ως root."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 #, python-format
 msgid "Install PyGObject, GTK 4 and libadwaita: %s"
-msgstr ""
+msgstr "Εγκαταστήστε τα PyGObject, GTK 4 και libadwaita: %s"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/main.py
 msgid "Restore Settings requires GTK 4.12 and libadwaita 1.6 or newer."
 msgstr ""
+"Η Επαναφορά ρυθμίσεων απαιτεί GTK 4.12 και libadwaita 1.6 ή νεότερες "
+"εκδόσεις."
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/about_dialog.py
 msgid ""
@@ -1040,7 +1062,7 @@ msgstr "Αντίγραφα ασφαλείας BigLinux (*.tar.gz)"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/operation_dialogs.py
 msgid "Could not open the file manager"
-msgstr ""
+msgstr "Δεν ήταν δυνατό το άνοιγμα του διαχειριστή αρχείων"
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/backup_dialog.py, line: 386
@@ -1343,11 +1365,13 @@ msgstr ""
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Could not log out"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποσύνδεση"
 
 #: biglinux-config/usr/share/biglinux/biglinux-config/ui/restore_dialog.py
 msgid "Log out from the system menu to finish restoring the settings."
 msgstr ""
+"Αποσυνδεθείτε από το μενού συστήματος για να ολοκληρωθεί η επαναφορά των "
+"ρυθμίσεων."
 
 # File: biglinux-config/biglinux-config/usr/share/biglinux/biglinux-
 # config/ui/welcome_dialog.py, line: 76
