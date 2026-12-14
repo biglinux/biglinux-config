@@ -10,7 +10,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.0-blue.svg" alt="Version 2.0.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/apps-136-orange.svg" alt="136 supported applications">
   <img src="https://img.shields.io/badge/translations-32-lightgrey.svg" alt="32 translations">
@@ -86,7 +85,7 @@ cd biglinux-config/pkgbuild
 makepkg -si
 ```
 
-`pkgbuild/PKGBUILD` downloads the `v2.0.0` tag of this repository and runs the
+`pkgbuild/PKGBUILD` downloads the `main` branch of this repository and runs the
 test suite before packaging.
 
 ### Requirements
@@ -202,16 +201,17 @@ podman run --rm -v "$PWD:/src:ro" docker.io/library/archlinux:latest bash /src/t
 ```
 
 `tools/ci.sh` runs the tests, validates translations, desktop entries, AppStream
-data, shell scripts and the PKGBUILD, then builds, installs and starts the
-package from the current commit.
+data, shell scripts and the PKGBUILD, then builds the package from the current
+commit, checks it with namcap, installs it and checks that it reports its
+version.
 
 ### Releases
 
-The version is defined once, in `ui/metadata.py` (`APP_VERSION`). The test suite
-fails unless `pkgbuild/PKGBUILD` (`pkgver`) and the AppStream release agree with
-it. Tag the release as `v<version>` and push the tag together with the commit,
-because the PKGBUILD builds from that tag. The PKGBUILD has `epoch=1` because
-older builds used date versions such as `2026_10_02`; keep it.
+Like the other BigLinux packages, the version is the build date
+(`pkgver=yy.mm.dd`, `pkgrel=HHMM`): every build of `main` is a release. The
+PKGBUILD writes it into `ui/metadata.py`, so the About window and
+`biglinux-config --version` show it; a checkout shows `dev`. The PKGBUILD has
+`epoch=1` because earlier builds used `2026_10_02` and `2.0.0`; keep it.
 
 ### Project structure
 

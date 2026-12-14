@@ -25,7 +25,7 @@ appstreamcli validate --no-net biglinux-config/usr/share/metainfo/*.metainfo.xml
 shellcheck biglinux-config/usr/bin/biglinux-config tools/*.sh
 namcap pkgbuild/PKGBUILD
 
-# The release PKGBUILD fetches the v$pkgver tag; build this commit instead.
+# The release PKGBUILD fetches main from GitHub; build this commit instead.
 commit=$(git rev-parse HEAD)
 sed "s|^source=.*|source=(\"\$pkgname::git+file://$work#commit=$commit\")|" \
     pkgbuild/PKGBUILD > pkgbuild/PKGBUILD.ci
@@ -34,4 +34,9 @@ chown builder: pkgbuild/PKGBUILD.ci
 package=$(find pkgbuild -maxdepth 1 -name 'biglinux-config-*.pkg.tar*' | head -n 1)
 namcap "$package"
 pacman -U --noconfirm "$package"
-as_builder biglinux-config --version
+installed=$(pacman -Q biglinux-config)
+reported=$(as_builder biglinux-config --version)
+if [[ $reported != "Restore Settings ${installed#*:}" ]]; then
+    echo "biglinux-config --version reports '$reported' for $installed" >&2
+    exit 1
+fi

@@ -1,12 +1,12 @@
 """Product metadata; safe to import without GTK.
 
-APP_VERSION is the single source of the release number: tests check that
-the PKGBUILD and the AppStream metadata declare the same version.
+APP_VERSION is "dev" in a checkout; the PKGBUILD writes the package version,
+the build date, in its place.
 """
 from i18n import _
 
 APP_NAME = "Restore Settings"
-APP_VERSION = "2.0.0"
+APP_VERSION = "dev"
 APP_ICON = "restore-settings"
 APP_DEVELOPER = "Rafael Ruscher, Bruno Gonçalves"
 APP_WEBSITE = "https://github.com/biglinux/biglinux-config"

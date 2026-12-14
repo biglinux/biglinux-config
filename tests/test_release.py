@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from data.app_registry import APP_REGISTRY
-from ui.metadata import APP_ICON, APP_VERSION, APP_WEBSITE
+from ui.metadata import APP_ICON, APP_WEBSITE
 
 ROOT = Path(__file__).resolve().parents[1]
 TREE = ROOT / "biglinux-config"
@@ -30,17 +30,14 @@ def _metainfo():
     return ET.parse(TREE / f"usr/share/metainfo/{APP_ID}.metainfo.xml").getroot()
 
 
-def test_one_version_everywhere():
-    assert re.fullmatch(r"\d+\.\d+\.\d+", APP_VERSION)
-    assert _pkgbuild("pkgver") == APP_VERSION
-    assert _pkgbuild("pkgrel").isdigit()
-    assert _metainfo().find("releases/release").get("version") == APP_VERSION
-
-
 @pytest.mark.skipif(not shutil.which("vercmp"), reason="pacman's vercmp is not installed")
-def test_release_upgrades_the_date_versioned_packages():
-    version = f"{_pkgbuild('epoch')}:{_pkgbuild('pkgver')}-{_pkgbuild('pkgrel')}"
-    for old in ("2026_10_02-1546", "2099_12_31-2359"):
+def test_build_upgrades_earlier_packages():
+    """Guards: regression: the epoch keeps every build newer than the old version schemes."""
+    version = subprocess.run(
+        ["bash", "-c", 'source pkgbuild/PKGBUILD && echo "$epoch:$pkgver-$pkgrel"'],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    for old in ("2026_10_02-1546", "2099_12_31-2359", "1:2.0.0-1"):
         result = subprocess.run(["vercmp", old, version], capture_output=True, text=True, check=True)
         assert result.stdout.strip() == "-1", f"{version} must be newer than {old}"
 
@@ -77,7 +74,6 @@ def test_readme_states_the_real_counts():
     assert set(re.findall(r"apps-(\d+)-", readme)) == {str(len(APP_REGISTRY))}
     catalogs = len(list((TREE / "locale").glob("*.po")))
     assert set(re.findall(r"translations-(\d+)-", readme)) == {str(catalogs)}
-    assert re.search(rf"version-{re.escape(APP_VERSION)}-", readme)
 
 
 @pytest.mark.skipif(not all(shutil.which(t) for t in ("xgettext", "msgmerge", "msgfmt", "msgunfmt")),
