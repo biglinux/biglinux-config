@@ -9,7 +9,6 @@ domain=biglinux-config
 app=biglinux-config/usr/share/biglinux/biglinux-config
 podir=biglinux-config/locale
 modir=biglinux-config/usr/share/locale
-version=$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' "$app/ui/metadata.py")
 check=false
 [[ ${1:-} == --check ]] && check=true
 
@@ -19,7 +18,6 @@ trap 'rm -rf -- "$work"' EXIT
 mapfile -t sources < <(git ls-files "$app/*.py" | sort)
 xgettext --language=Python --from-code=UTF-8 --keyword=_ --keyword=ngettext:1,2 \
     --add-comments=TRANSLATORS: --add-location=file --sort-by-file --package-name="$domain" \
-    --package-version="$version" \
     --msgid-bugs-address=https://github.com/biglinux/biglinux-config/issues \
     --output="$work/$domain.pot" "${sources[@]}"
 

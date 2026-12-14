@@ -2,10 +2,12 @@
 # Maintainer: Bruno Gonçalves <bigbruno@gmail.com>
 
 pkgname=biglinux-config
-# Earlier builds used date versions (2026_10_02); the epoch makes 2.0.0 newer.
+# The epoch keeps the build date newer than the earlier 2026_10_02 and 2.0.0 builds.
+# makepkg sources this file again under fakeroot; SOURCE_DATE_EPOCH, which it
+# exports once, keeps both passes on the same version.
 epoch=1
-pkgver=2.0.0
-pkgrel=1
+pkgver=$(printf '%(%y.%m.%d)T' "${SOURCE_DATE_EPOCH:-$EPOCHSECONDS}")
+pkgrel=$(printf '%(%H%M)T' "${SOURCE_DATE_EPOCH:-$EPOCHSECONDS}")
 pkgdesc="Back up, restore and reset application settings (GTK 4/libadwaita)"
 arch=('any')
 url="https://github.com/biglinux/biglinux-config"
@@ -23,7 +25,7 @@ depends=(
 makedepends=('git')
 checkdepends=('python-pytest')
 optdepends=('flatpak: back up and reset Flatpak application settings')
-source=("$pkgname::git+$url.git#tag=v$pkgver")
+source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
 check() {
@@ -36,5 +38,6 @@ package() {
   cp -a --no-preserve=ownership usr "$pkgdir/"
 
   local appdir=/usr/share/biglinux/biglinux-config
+  sed -i "s/^APP_VERSION = .*/APP_VERSION = \"$pkgver-$pkgrel\"/" "$pkgdir$appdir/ui/metadata.py"
   python -m compileall -q -d "$appdir" "$pkgdir$appdir"
 }
