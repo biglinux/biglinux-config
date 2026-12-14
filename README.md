@@ -165,7 +165,7 @@ catalogs are in `biglinux-config/usr/share/locale/`.
 
 ```bash
 bash tools/i18n.sh          # update the template, merge every .po and compile the .mo files
-bash tools/i18n.sh --check  # fail if any catalog is stale or invalid (used by CI)
+bash tools/i18n.sh --check  # fail if any catalog is stale or invalid
 ```
 
 To add a language, copy `biglinux-config/locale/biglinux-config.pot` to
@@ -194,8 +194,8 @@ bash tools/check.sh           # unit and regression tests
 bash tools/check-dconf.sh     # dconf tests in a private D-Bus session
 ```
 
-Everything CI does runs in a disposable Arch Linux container (the script
-installs packages and creates a user, so never run it on your own system):
+The full check runs in a disposable Arch Linux container (the script installs
+packages and creates a user, so never run it on your own system):
 
 ```bash
 podman run --rm -v "$PWD:/src:ro" docker.io/library/archlinux:latest bash /src/tools/ci.sh /src
@@ -203,8 +203,7 @@ podman run --rm -v "$PWD:/src:ro" docker.io/library/archlinux:latest bash /src/t
 
 `tools/ci.sh` runs the tests, validates translations, desktop entries, AppStream
 data, shell scripts and the PKGBUILD, then builds, installs and starts the
-package from the current commit. GitHub Actions runs it on every push and pull
-request.
+package from the current commit.
 
 ### Releases
 
@@ -234,7 +233,7 @@ biglinux-config/                     installed tree (copied to / by the PKGBUILD
 docs/                                safety notes and screenshots
 pkgbuild/PKGBUILD                    Arch package
 tests/                               pytest suite
-tools/                               test, translation and CI scripts
+tools/                               test, translation and full-check scripts
 ```
 
 ### Adding an application
