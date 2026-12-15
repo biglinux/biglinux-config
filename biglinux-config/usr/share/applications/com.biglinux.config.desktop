@@ -28,7 +28,6 @@ Name[tr]=Ayarları Geri Yükle
 Name[uk]=Відновити налаштування
 Name[zh]=恢复设置
 Categories=Settings;
-NoDisplay=true
 StartupNotify=true
 StartupWMClass=com.biglinux.config
 Terminal=false
